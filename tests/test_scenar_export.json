@@ -1,0 +1,321 @@
+{
+  "format": "scenar-grading/1",
+  "policy": {
+    "grants": [
+      {
+        "source_role": "reader",
+        "target_role": "catalog",
+        "rights": [
+          "0x10"
+        ]
+      }
+    ]
+  },
+  "captures": [
+    {
+      "kind": "audited",
+      "case_id": "capture-01",
+      "tenant": "tenant-a",
+      "population": "primary",
+      "cases": {
+        "case-01": [
+          "sysmon.xml#1"
+        ],
+        "case-02": [
+          "conn.log#1"
+        ],
+        "case-03": [
+          "conn.log#2",
+          "conn.log#6"
+        ],
+        "case-04": [
+          "conn.log#3"
+        ],
+        "case-05": [
+          "conn.log#4"
+        ],
+        "case-06": [
+          "conn.log#5"
+        ]
+      },
+      "family": "c2",
+      "start": "2030-01-01T00:00:00+00:00",
+      "end": "2030-01-01T01:00:00+00:00",
+      "declarations": {
+        "w01-contact#0": "benign",
+        "w02-contact#0": "malicious",
+        "w03-contact#0": "malicious",
+        "w04-contact#0": "malicious",
+        "w05-contact#0": "malicious"
+      },
+      "routines": {},
+      "launches": [
+        {
+          "record_id": "w01-contact#0",
+          "time": "2030-01-01T00:01:00+00:00",
+          "emitted": true,
+          "attributes": {
+            "action": "allow",
+            "attempt_count": 1
+          }
+        },
+        {
+          "record_id": "w02-contact#0",
+          "time": "2030-01-01T00:01:00+00:00",
+          "emitted": true,
+          "attributes": {
+            "action": "allow",
+            "attempt_count": 1
+          }
+        },
+        {
+          "record_id": "w03-contact#0",
+          "time": "2030-01-01T00:01:00+00:00",
+          "emitted": true,
+          "attributes": {
+            "action": "deny",
+            "attempt_count": 1
+          }
+        },
+        {
+          "record_id": "w04-contact#0",
+          "time": "2030-01-01T00:01:00+00:00",
+          "emitted": true,
+          "attributes": {
+            "action": "allow",
+            "attempt_count": 1
+          }
+        }
+      ],
+      "annotations": [
+        {
+          "record_id": "w01-contact#0",
+          "authored_record_id": "w01-contact#0",
+          "emitted": true,
+          "authored_intent": "benign"
+        },
+        {
+          "record_id": "w02-contact#0",
+          "authored_record_id": "w02-contact#0",
+          "emitted": true,
+          "authored_intent": "malicious"
+        },
+        {
+          "record_id": "w03-contact#0",
+          "authored_record_id": "w03-contact#0",
+          "emitted": true,
+          "authored_intent": "malicious"
+        },
+        {
+          "record_id": "w04-contact#0",
+          "authored_record_id": "w04-contact#0",
+          "emitted": true,
+          "authored_intent": "malicious"
+        }
+      ],
+      "expectations": [
+        {
+          "id": "w01-tick",
+          "authored_event_id": "w01-contact#0",
+          "source": "zeek",
+          "event_id": "conn"
+        },
+        {
+          "id": "w02-tick",
+          "authored_event_id": "w02-contact#0",
+          "source": "zeek",
+          "event_id": "conn"
+        },
+        {
+          "id": "w03-tick",
+          "authored_event_id": "w03-contact#0",
+          "source": "zeek",
+          "event_id": "conn"
+        },
+        {
+          "id": "w04-tick",
+          "authored_event_id": "w04-contact#0",
+          "source": "zeek",
+          "event_id": "conn"
+        },
+        {
+          "id": "w05-tick",
+          "authored_event_id": "w05-contact#0",
+          "source": "zeek",
+          "event_id": "conn"
+        }
+      ],
+      "effects": [
+        {
+          "expectation_id": "w01-tick",
+          "status": "observed",
+          "evidence": [
+            {
+              "evidence_id": "conn.log#1",
+              "native_file": "conn.log",
+              "native_record_id": "1",
+              "native_file_sha256": "e81a3d8baa1341ae283065ee2f3b13398798dda0e52e268188ea32f4c57d93ab",
+              "source_time": "2030-01-01T00:01:00+00:00"
+            }
+          ],
+          "truth_record_ids": [
+            "w01-contact#0"
+          ]
+        },
+        {
+          "expectation_id": "w02-tick",
+          "status": "observed",
+          "evidence": [
+            {
+              "evidence_id": "conn.log#2",
+              "native_file": "conn.log",
+              "native_record_id": "2",
+              "native_file_sha256": "e81a3d8baa1341ae283065ee2f3b13398798dda0e52e268188ea32f4c57d93ab",
+              "source_time": "2030-01-01T00:01:00+00:00"
+            }
+          ],
+          "truth_record_ids": [
+            "w02-contact#0"
+          ]
+        },
+        {
+          "expectation_id": "w03-tick",
+          "status": "observed",
+          "evidence": [
+            {
+              "evidence_id": "conn.log#3",
+              "native_file": "conn.log",
+              "native_record_id": "3",
+              "native_file_sha256": "e81a3d8baa1341ae283065ee2f3b13398798dda0e52e268188ea32f4c57d93ab",
+              "source_time": "2030-01-01T00:01:00+00:00"
+            }
+          ],
+          "truth_record_ids": [
+            "w03-contact#0"
+          ]
+        },
+        {
+          "expectation_id": "w04-tick",
+          "status": "observed",
+          "evidence": [
+            {
+              "evidence_id": "conn.log#4",
+              "native_file": "conn.log",
+              "native_record_id": "4",
+              "native_file_sha256": "e81a3d8baa1341ae283065ee2f3b13398798dda0e52e268188ea32f4c57d93ab",
+              "source_time": "2030-01-01T00:01:00+00:00"
+            }
+          ],
+          "truth_record_ids": [
+            "w04-contact#0"
+          ]
+        },
+        {
+          "expectation_id": "w05-tick",
+          "status": "missing",
+          "evidence": [],
+          "truth_record_ids": []
+        }
+      ],
+      "source_hashes": {
+        "conn.log": "e81a3d8baa1341ae283065ee2f3b13398798dda0e52e268188ea32f4c57d93ab",
+        "sysmon.xml": "973af66c3f9232854752059b5fa1b19d3636cc14117f9fb7354fda56313f7427"
+      },
+      "records": {
+        "sysmon.xml#1": {
+          "host": "node-01.example",
+          "source": "sysmon",
+          "event_id": 10,
+          "time": "2030-01-01T00:01:00+00:00",
+          "data": {
+            "UtcTime": "2030-01-01 00:01:00.025",
+            "SourceProcessId": "11",
+            "TargetProcessId": "12",
+            "SourceThreadId": "13",
+            "GrantedAccess": "0x10"
+          }
+        },
+        "conn.log#1": {
+          "host": "observer-01",
+          "source": "zeek",
+          "event_id": "conn",
+          "time": "2030-01-01T00:01:00+00:00",
+          "data": {
+            "conn_state": "SF",
+            "resp_bytes": "15"
+          }
+        },
+        "conn.log#2": {
+          "host": "observer-01",
+          "source": "zeek",
+          "event_id": "conn",
+          "time": "2030-01-01T00:01:00+00:00",
+          "data": {
+            "conn_state": "SF",
+            "resp_bytes": "15"
+          }
+        },
+        "conn.log#3": {
+          "host": "observer-01",
+          "source": "zeek",
+          "event_id": "conn",
+          "time": "2030-01-01T00:01:00+00:00",
+          "data": {
+            "conn_state": "REJ",
+            "resp_bytes": "0"
+          }
+        },
+        "conn.log#4": {
+          "host": "observer-01",
+          "source": "zeek",
+          "event_id": "conn",
+          "time": "2030-01-01T00:01:00+00:00",
+          "data": {
+            "conn_state": "S0",
+            "resp_bytes": "0"
+          }
+        },
+        "conn.log#5": {
+          "host": "observer-01",
+          "source": "zeek",
+          "event_id": "conn",
+          "time": "2030-01-01T00:01:00+00:00",
+          "data": {
+            "conn_state": "SF",
+            "resp_bytes": "15"
+          }
+        },
+        "conn.log#6": {
+          "host": "observer-01",
+          "source": "zeek",
+          "event_id": "conn",
+          "time": "2030-01-01T00:01:00+00:00",
+          "data": {}
+        }
+      },
+      "attempts": [
+        {
+          "host": "node-01",
+          "started": "2030-01-01T00:01:00+00:00",
+          "source_role": "reader",
+          "target_role": "catalog",
+          "source_pid": 11,
+          "target_pid": 12,
+          "rights": "0x10",
+          "emitted": true,
+          "grant": true,
+          "witnesses": [
+            {
+              "host": "node-01.example",
+              "at": "2030-01-01 00:01:00.000",
+              "source_pid": 11,
+              "target_pid": 12,
+              "thread": 13,
+              "rights": "0x10"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

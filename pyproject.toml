@@ -1,0 +1,9 @@
+[project]
+name = "kumo-cyber"
+version = "0.1.0"
+description = "Workflow grading and tenant review evaluation for cyber incident triage"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic>=2.12,<3"]
+
+[tool.uv]
+package = false
