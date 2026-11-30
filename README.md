@@ -1,9 +1,10 @@
 # Kumo Cyber
 
-KumoTabular has open weights, so a security team can fine-tune it on its own incident data. This repository provides two tools for asking whether a ranking helps an analyst find distinct attacks within a tenant's review budget. Both tools run on CPU. The queue evaluator accepts scores from Kumo or another ranker. [KumoTabular model card and weights](https://huggingface.co/nvidia/Kumo-Tabular)
+KumoTabular has open weights, so a security team can fine-tune it on its own incident data. This repository provides CPU tools for evaluating incident rankings and delivering verified source observations to Lookout. The queue evaluator accepts scores from Kumo or another ranker. [KumoTabular model card and weights](https://huggingface.co/nvidia/Kumo-Tabular)
 
 | Tool | Question it answers |
 | --- | --- |
+| [Source-backed alert details](docs/source-backed-alert-details.md) | Which Sysmon record supports this Detectr finding, which process opened which target, and what access did the event report? |
 | [Scenar workflow grading](docs/scenar-grading.md) | Which synthetic cases have evidence of authorized activity, an unauthorized effect, or a blocked attempt? Which cases still have unresolved evidence? |
 | [Tenant queue evaluator](docs/tenant-review.md) | At the same review capacity, how many distinct attacks would each ranking bring to an analyst, and how much could unresolved cases change that comparison? |
 
