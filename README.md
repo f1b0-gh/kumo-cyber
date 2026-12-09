@@ -1,6 +1,6 @@
 # Kumo Cyber
 
-KumoTabular has open weights, so a security team can fine-tune it on its own incident data. This repository provides CPU tools for evaluating incident rankings and delivering verified source observations to Lookout. The queue evaluator accepts scores from Kumo or another ranker. [KumoTabular model card and weights](https://huggingface.co/nvidia/Kumo-Tabular)
+Use these CPU tools to grade Scenar workflows, compare incident rankings at a fixed review capacity and send verified source observations to Lookout. The queue evaluator accepts scores from Kumo or another ranker. Run it from a [source checkout](https://github.com/f1b0-gh/kumo-cyber/tree/main).
 
 | Tool | Question it answers |
 | --- | --- |
